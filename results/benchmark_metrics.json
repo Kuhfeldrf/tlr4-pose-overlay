@@ -1,0 +1,310 @@
+{
+  "receptor": "3FXI (Human TLR4 chain A 27-627 + MD-2 chain C 19-158)",
+  "peptide": {
+    "id": "LF10",
+    "name": "LF10",
+    "length": 10,
+    "md_avg_rmsd_nm": 1.467,
+    "md_hbonds": 8.667,
+    "md_rank": 1,
+    "methods": {
+      "af2": {
+        "native_score_name": "AF2 multimer (0.8*ipTM+0.2*pTM)",
+        "native_score": 0.922,
+        "iptm": 0.92,
+        "ptm": 0.93,
+        "pep_mean_plddt": 33.46,
+        "all_model_iptm": [
+          0.92,
+          0.92,
+          0.91,
+          0.91,
+          0.91
+        ],
+        "best_model": "LF10_unrelaxed_rank_001_alphafold2_multimer_v3_model_3_seed_000.pdb",
+        "ensemble_count": 5,
+        "ensemble_ca_rmsd_to_top1_median_A": 4.83,
+        "receptor_ca_rmsd": 0.409,
+        "tlr4_ca_rmsd": 0.384,
+        "md2_ca_rmsd": 0.505,
+        "site_class": "MD-2 LPS pocket",
+        "pep_centroid": [
+          27.07,
+          -8.48,
+          11.69
+        ],
+        "lps_centroid_dist_A": 2.12,
+        "lps_overlap_frac": 1.0,
+        "min_dist_md2_pocket_A": 1.4,
+        "min_dist_md2_A": 1.4,
+        "min_dist_tlr4_A": 3.07,
+        "pep_atoms_in_md2_pocket": 43,
+        "n_md2_pocket_res_contacts": 10,
+        "n_md2_res_contacts": 11,
+        "n_tlr4_res_contacts": 1,
+        "md2_contacts": [
+          "GLU53",
+          "LEU54",
+          "ARG90",
+          "GLU92",
+          "PHE119",
+          "SER120",
+          "PHE121",
+          "LYS122",
+          "GLY123",
+          "ILE124",
+          "PHE126"
+        ],
+        "tlr4_contacts": [
+          "ARG264"
+        ],
+        "anchor_dist_A": {
+          "MD2_Phe126": 2.75,
+          "MD2_Cys133": 6.3,
+          "MD2_Arg90": 3.99,
+          "MD2_Lys122": 2.54,
+          "TLR4_Arg264": 3.07,
+          "TLR4_Lys388": 25.09
+        },
+        "pdb_file": "pep_lf10_af2.pdb"
+      },
+      "protenix": {
+        "native_score_name": "Protenix ranking_score",
+        "native_score": 0.9307,
+        "iptm": 0.9312,
+        "ptm": 0.9285,
+        "pep_tlr4_iptm": 0.7241,
+        "pep_md2_iptm": 0.5755,
+        "pep_mean_plddt": 48.16,
+        "best_model": "seed_2/LF10_sample_0.cif",
+        "ensemble_count": 25,
+        "score_range": [
+          0.9186,
+          0.9307
+        ],
+        "ensemble_ca_rmsd_to_top1_median_A": 8.03,
+        "receptor_ca_rmsd": 3.104,
+        "tlr4_ca_rmsd": 3.122,
+        "md2_ca_rmsd": 3.028,
+        "site_class": "MD-2 LPS pocket",
+        "pep_centroid": [
+          21.84,
+          -8.58,
+          10.05
+        ],
+        "lps_centroid_dist_A": 6.55,
+        "lps_overlap_frac": 0.696,
+        "min_dist_md2_pocket_A": 1.84,
+        "min_dist_md2_A": 1.84,
+        "min_dist_tlr4_A": 1.77,
+        "pep_atoms_in_md2_pocket": 30,
+        "n_md2_pocket_res_contacts": 7,
+        "n_md2_res_contacts": 8,
+        "n_tlr4_res_contacts": 10,
+        "md2_contacts": [
+          "ARG90",
+          "GLU92",
+          "TYR102",
+          "SER118",
+          "PHE119",
+          "SER120",
+          "PHE121",
+          "LYS122"
+        ],
+        "tlr4_contacts": [
+          "ARG264",
+          "ASN339",
+          "PHE342",
+          "SER360",
+          "ASN361",
+          "LYS362",
+          "GLY363",
+          "GLY364",
+          "ASN365",
+          "ASN383"
+        ],
+        "anchor_dist_A": {
+          "MD2_Phe126": 6.09,
+          "MD2_Cys133": 10.37,
+          "MD2_Arg90": 1.84,
+          "MD2_Lys122": 3.23,
+          "TLR4_Arg264": 1.77,
+          "TLR4_Lys388": 13.71
+        },
+        "pdb_file": "pep_lf10_protenix.pdb"
+      },
+      "haddock": {
+        "native_score_name": "HADDOCK score",
+        "native_score": -93.07,
+        "best_model": "emref_19.pdb",
+        "top10_score_range": [
+          -93.07,
+          -43.13
+        ],
+        "energy_terms": {},
+        "ensemble_count": 150,
+        "top10_ca_rmsd_to_top1_median_A": 22.1,
+        "receptor_ca_rmsd": 0.828,
+        "tlr4_ca_rmsd": 0.822,
+        "md2_ca_rmsd": 0.858,
+        "site_class": "TLR4\u2013MD-2 interface",
+        "pep_centroid": [
+          10.76,
+          -2.28,
+          14.95
+        ],
+        "lps_centroid_dist_A": 17.35,
+        "lps_overlap_frac": 0.19,
+        "min_dist_md2_pocket_A": 4.3,
+        "min_dist_md2_A": 2.75,
+        "min_dist_tlr4_A": 1.75,
+        "pep_atoms_in_md2_pocket": 1,
+        "n_md2_pocket_res_contacts": 1,
+        "n_md2_res_contacts": 5,
+        "n_tlr4_res_contacts": 15,
+        "md2_contacts": [
+          "LYS91",
+          "VAL93",
+          "ILE94",
+          "ARG96",
+          "ASP101"
+        ],
+        "tlr4_contacts": [
+          "ARG264",
+          "TYR292",
+          "SER317",
+          "VAL318",
+          "THR319",
+          "ASN339",
+          "LYS341",
+          "THR357",
+          "THR359",
+          "SER360",
+          "LYS362",
+          "ASP379",
+          "SER381",
+          "ARG382",
+          "GLN430"
+        ],
+        "anchor_dist_A": {
+          "MD2_Phe126": 15.72,
+          "MD2_Cys133": 13.67,
+          "MD2_Arg90": 9.09,
+          "MD2_Lys122": 10.34,
+          "TLR4_Arg264": 2.49,
+          "TLR4_Lys388": 21.04
+        },
+        "pdb_file": "pep_lf10_haddock.pdb"
+      },
+      "vina": {
+        "native_score_name": "Vina affinity (kcal/mol)",
+        "native_score": -8.245,
+        "best_model": "seed2_mode1",
+        "seed_top1_scores": {
+          "seed1": -7.531,
+          "seed2": -8.245,
+          "seed3": -8.154
+        },
+        "ensemble_count": 3,
+        "ensemble_centroid_spread_A": 1.37,
+        "receptor_ca_rmsd": 0.0,
+        "tlr4_ca_rmsd": 0.0,
+        "md2_ca_rmsd": 0.0,
+        "site_class": "MD-2 LPS pocket",
+        "pep_centroid": [
+          29.7,
+          -1.76,
+          16.51
+        ],
+        "lps_centroid_dist_A": 6.86,
+        "lps_overlap_frac": 1.0,
+        "min_dist_md2_pocket_A": 3.05,
+        "min_dist_md2_A": 3.05,
+        "min_dist_tlr4_A": 6.63,
+        "pep_atoms_in_md2_pocket": 58,
+        "n_md2_pocket_res_contacts": 20,
+        "n_md2_res_contacts": 29,
+        "n_tlr4_res_contacts": 0,
+        "md2_contacts": [
+          "ILE32",
+          "ILE44",
+          "ILE46",
+          "ILE52",
+          "LEU54",
+          "LEU61",
+          "ILE63",
+          "LEU71",
+          "LEU74",
+          "PHE76",
+          "LEU78",
+          "ILE80",
+          "LEU87",
+          "ARG90",
+          "PHE104"
+        ],
+        "tlr4_contacts": [],
+        "anchor_dist_A": {
+          "MD2_Phe126": 3.44,
+          "MD2_Cys133": 4.13,
+          "MD2_Arg90": 3.79,
+          "MD2_Lys122": 4.71,
+          "TLR4_Arg264": 8.07,
+          "TLR4_Lys388": 28.53
+        },
+        "pdb_file": "pep_lf10_vina.pdb"
+      }
+    },
+    "pairwise_centroid_dist_A": {
+      "af2": {
+        "af2": 0.0,
+        "protenix": 5.49,
+        "haddock": 17.75,
+        "vina": 8.67
+      },
+      "protenix": {
+        "af2": 5.49,
+        "protenix": 0.0,
+        "haddock": 13.65,
+        "vina": 12.25
+      },
+      "haddock": {
+        "af2": 17.75,
+        "protenix": 13.65,
+        "haddock": 0.0,
+        "vina": 19.01
+      },
+      "vina": {
+        "af2": 8.67,
+        "protenix": 12.25,
+        "haddock": 19.01,
+        "vina": 0.0
+      }
+    },
+    "pairwise_ca_rmsd_A": {
+      "af2": {
+        "af2": 0.0,
+        "protenix": 9.76,
+        "haddock": 20.46,
+        "vina": 11.07
+      },
+      "protenix": {
+        "af2": 9.76,
+        "protenix": 0.0,
+        "haddock": 15.47,
+        "vina": 14.6
+      },
+      "haddock": {
+        "af2": 20.46,
+        "protenix": 15.47,
+        "haddock": 0.0,
+        "vina": 22.1
+      },
+      "vina": {
+        "af2": 11.07,
+        "protenix": 14.6,
+        "haddock": 22.1,
+        "vina": 0.0
+      }
+    }
+  }
+}

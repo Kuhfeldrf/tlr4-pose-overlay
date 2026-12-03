@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LF10 vs. TLR4–MD-2 Pose Overlay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<style>
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1b1f1d; --muted:#5d6763; --rule:#d8dcd8;
+  --viewer-bg:#eef0ed;
+  --lps:#b8860b; --af2:#1f6f9e; --ptx:#7b4397; --haddock:#c2562c; --vina:#2a7f62;
+  --font-display:"IBM Plex Serif",Georgia,serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141816; --panel:#1c2220; --ink:#e7ebe8; --muted:#95a09b; --rule:#2f3735;
+  --viewer-bg:#101412;
+  --lps:#f2c14e; --af2:#5ab3e8; --ptx:#c48ade; --haddock:#ef8354; --vina:#57c99e;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141816; --panel:#1c2220; --ink:#e7ebe8; --muted:#95a09b; --rule:#2f3735;
+  --viewer-bg:#101412;
+  --lps:#f2c14e; --af2:#5ab3e8; --ptx:#c48ade; --haddock:#ef8354; --vina:#57c99e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:32px 56px}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,4.2vw,35px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;max-width:72ch;color:var(--muted);font-size:15px}
+h2{font-family:var(--font-display);font-weight:600;font-size:19px;margin:0 0 4px}
+.sec{margin-top:38px}
+.sec>p.lede{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:76ch}
+.stage{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:920px){.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+.viewbox{position:relative;background:var(--viewer-bg);border:1px solid var(--rule);border-radius:4px;aspect-ratio:1/1;max-width:100%;overflow:hidden}
+@media(min-width:920px){.viewbox{aspect-ratio:4/3}}
+#viewer{position:absolute;inset:0}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:12px;color:var(--muted);pointer-events:none}
+.side{min-width:0;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:16px}
+.card h3{font-size:11px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.tracks{display:flex;flex-direction:column;gap:2px}
+.track{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:7px 6px;border:0;border-radius:3px;background:none;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;width:100%}
+.track:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.swatch{width:20px;height:4px;border-radius:2px;background:var(--c);opacity:.26;transition:opacity .15s}
+.track[aria-pressed="true"] .swatch{opacity:1}
+.track .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track[aria-pressed="false"] .name,.track[aria-pressed="false"] .val{color:var(--muted);opacity:.6}
+.track .val{font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.opt{font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.opt[aria-pressed="true"]{color:var(--ink);border-color:currentColor}
+.summary-text{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.summary-text strong{color:var(--ink);font-family:var(--font-mono);font-weight:500}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:660px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+thead th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;padding-right:0}
+tbody tr:last-child td{border-bottom:0}
+.meth{display:flex;align-items:baseline;gap:9px}
+.dot{width:9px;height:9px;border-radius:2px;background:var(--c);flex:none;transform:translateY(-1px)}
+.meth small{display:block;color:var(--muted);font-size:11.5px;font-family:var(--font-mono);margin-top:2px}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:3px;border:1px solid var(--rule)}
+.badge.pocket{border-color:var(--vina);color:var(--vina)}
+.badge.iface{border-color:var(--haddock);color:var(--haddock)}
+.badge.distal{color:var(--muted)}
+.mat-table{min-width:440px}
+.mat-table td.cell{text-align:right;font-family:var(--font-mono);font-size:12.5px;padding:7px 10px}
+.cell-close{background:color-mix(in srgb,var(--vina) 18%,transparent);font-weight:500}
+.cell-mid{background:color-mix(in srgb,var(--lps) 14%,transparent)}
+.cell-far{color:var(--muted)}
+.notes{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.notes{grid-template-columns:1fr 1fr}}
+.notes.three{grid-template-columns:1fr}
+@media(min-width:900px){.notes.three{grid-template-columns:1fr 1fr 1fr}}
+.note h3{font-family:var(--font-display);font-size:15px;font-weight:600;margin:0 0 6px}
+.note p{margin:0;font-size:13.5px;color:var(--muted);max-width:64ch}
+.note code{font-family:var(--font-mono);font-size:12px;color:var(--ink);word-break:break-word}
+.flag{border-left:3px solid var(--haddock);padding:2px 0 2px 14px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:11.5px;color:var(--muted);line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">TLR4–MD-2 benchmark · four-method cross-comparison</p>
+  <h1>LF10 across co-folding and docking models on human TLR4–MD-2</h1>
+  <p class="sub">Blind top-1 placements of LF10 (a 10-residue candidate peptide ranked first in 100&nbsp;ns MD binding stability against TLR4) from AlphaFold2-Multimer v3, Protenix 2.0.0, blind HADDOCK3, and pocket-boxed AutoDock Vina, superposed onto the human TLR4–MD-2 heterodimer (PDB&nbsp;3FXI, chains A&nbsp;&amp;&nbsp;C).</p>
+</header>
+
+<div class="stage">
+  <div class="viewbox">
+    <div id="viewer"></div>
+    <div class="loading" id="loading">loading 3FXI coordinates &amp; poses…</div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <h3>Poses &amp; Reference</h3>
+      <div class="tracks" id="tracks"></div>
+      <div class="opts">
+        <button class="opt" id="opt-anchors" aria-pressed="true">Pocket anchors</button>
+        <button class="opt" id="opt-surface" aria-pressed="false">MD-2 cavity</button>
+        <button class="opt" id="opt-focus-pocket" aria-pressed="false">Focus MD-2</button>
+        <button class="opt" id="opt-focus-full" aria-pressed="false">Full TLR4–MD-2</button>
+        <button class="opt" id="opt-spin" aria-pressed="false">Spin</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Cross-method convergence · LF10</h3>
+      <p class="summary-text">Both blind deep-learning co-folders (<strong>AlphaFold2-Multimer v3</strong> and <strong>Protenix 2.0.0</strong>) independently place LF10 inside the <strong>MD-2 LPS cavity</strong> within <strong>5.49&nbsp;Å</strong> centroid distance of each other (70–100% spatial overlap with crystallographic LPS Ra). AlphaFold2-Multimer sits closest to the LPS center at <strong>2.12&nbsp;Å</strong> (<strong>4.83&nbsp;Å</strong> 5-model spread), contacting MD-2 Phe126, Lys122, Arg90, and TLR4 Arg264. Pocket-boxed AutoDock Vina likewise packs LF10 inside MD-2 (<strong>&minus;8.25&nbsp;kcal/mol</strong>), whereas blind rigid-receptor HADDOCK3 docks LF10 along the outer TLR4–MD-2 rim (Arg264, <strong>2.49&nbsp;Å</strong>).</p>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <h2>Measurements — LF10</h2>
+  <p class="lede">Each predicted pose is the model its own engine ranked first, chosen blindly before any structural comparison. Co-folding and HADDOCK3 complexes are Kabsch-superposed onto 3FXI chains A+C (741 C&alpha; atoms). LPS overlap is the fraction of peptide heavy atoms within 4.5&nbsp;Å of crystallographic <em>E.&nbsp;coli</em> LPS Ra.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Predicted site</th>
+          <th class="num">Native score</th>
+          <th class="num">Pep pLDDT</th>
+          <th class="num">LPS dist (Å)</th>
+          <th class="num">LPS ovlp</th>
+          <th class="num">MD-2 / TLR4 res</th>
+          <th class="num">Ens. spread (Å)</th>
+          <th class="num">Rec C&alpha; (Å)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-meas"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Key pocket anchor distances (Å)</h2>
+  <p class="lede">Minimum heavy-atom distance from LF10 to canonical TLR4–MD-2 functional residues in the 3FXI frame: the MD-2 agonist switch loop (<code>Phe126</code>), deep cavity interior (<code>Cys133</code>), LPS phosphate rim (<code>Arg90</code>, <code>Lys122</code>), and TLR4 basic interface (<code>Arg264</code>).</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th class="num">MD-2 Phe126</th>
+          <th class="num">MD-2 Cys133</th>
+          <th class="num">MD-2 Arg90</th>
+          <th class="num">MD-2 Lys122</th>
+          <th class="num">TLR4 Arg264</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-anchors"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Pairwise centroid distance matrix (Å) — LF10</h2>
+  <p class="lede">Euclidean distance between top-1 peptide heavy-atom centroids in the shared 3FXI frame. Close distances (&lt;7&nbsp;Å, shaded green) indicate independent algorithms converging on the same binding cavity.</p>
+  <div class="tablewrap">
+    <table class="mat-table" id="mat-table"></table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Provenance &amp; Protocols (ORCA HPC)</h2>
+  <div class="notes">
+    <div class="note">
+      <h3>AlphaFold2-Multimer v3 (ColabFold 1.6.3)</h3>
+      <p>3-chain complex A3M (TLR4 MSA: 3,309 seqs; MD-2 MSA: 541 seqs; peptide single-sequence), custom receptor template <code>3fxi.cif</code> (no peptide template), 5 models, 6 recycles, <code>--recycle-early-stop-tolerance 0.0</code>, no Amber relax, L40S GPU. Top pose: <code>rank_001</code> (<code>0.8&times;ipTM + 0.2&times;pTM = 0.922</code>).</p>
+    </div>
+    <div class="note">
+      <h3>Protenix 2.0.0 (AF3-class)</h3>
+      <p><code>protenix_base_default_v1.0.0.pt</code> (training cutoff 2021-09-30), precomputed receptor MSAs with offline tripwire, 5 seeds &times; 5 samples = 25 models, 3 recycles, 200 diffusion steps, L40S GPU. Top pose chosen by <code>ranking_score</code> (<code>0.9307</code>; <code>pep–TLR4 ipTM 0.724</code>, <code>pep–MD-2 ipTM 0.576</code>).</p>
+    </div>
+    <div class="note">
+      <h3>HADDOCK3 (2025.11.0, blind)</h3>
+      <p>True blind ab initio <code>ranair = true</code> across the entire TLR4–MD-2 surface, 3-conformer de novo peptide ensemble (extended / PPII / &alpha;-helix), pH 7.4 charged termini, 1000 rigidbody &rarr; 150 flexref &rarr; 150 emref on 32 cores (16m 32s). Top pose: <code>emref_19</code> (HADDOCK score <code>&minus;93.07</code>).</p>
+    </div>
+    <div class="note">
+      <h3>AutoDock Vina (1.2.5)</h3>
+      <p>Rigid 3FXI TLR4–MD-2 receptor (Meeko PDBQT), pH 7.4 zwitterionic LF10 (78 rotatable branches), box centered on crystallographic LPS (27.16 &times; 33.23 &times; 38.00&nbsp;Å), exhaustiveness 32, 3 seeds &times; 20 modes + <code>--randomize_only</code>. Top pose: <code>seed2_mode1</code> (<code>&minus;8.245 kcal/mol</code>).</p>
+    </div>
+    <div class="note">
+      <h3>Reference receptor · 3FXI</h3>
+      <p>Human TLR4 ectodomain (chain A, res 27–627, 601 aa) + human MD-2 (chain C, res 19–158, 140 aa), zero chain breaks (Park et&nbsp;al., <em>Nature</em> 2009). Crystallographic <em>E.&nbsp;coli</em> LPS Ra (146 heavy atoms in MD-2 chain C) is shown strictly as a spatial reference for the hydrophobic cavity and was stripped from all inputs.</p>
+    </div>
+    <div class="note">
+      <h3>Prior 100 ns MD context</h3>
+      <p>In an independent 100&nbsp;ns all-atom MD screen of six candidate peptides against 3FXI, LF10 (v2 run) produced the lowest average binding RMSD (<code>1.467 nm</code>, final <code>1.708 nm</code>, avg <code>8.67</code> H-bonds), motivating this cross-method structural comparison.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Three things this figure does not show</h2>
+  <div class="notes three">
+    <div class="note flag">
+      <h3>No experimental TLR4–MD-2–peptide crystal exists</h3>
+      <p>Across all 28 human/mouse TLR4 and MD-2 structures in the RCSB PDB, zero contain a linear peptide or endogenous protein DAMP. Convergence of AlphaFold2-Multimer and Protenix inside the MD-2 cavity is <strong>cross-algorithm consensus</strong>, not experimental pose validation.</p>
+    </div>
+    <div class="note flag">
+      <h3>Global complex ipTM is saturated by TLR4–MD-2</h3>
+      <p>Because the 741-residue TLR4–MD-2 heterodimer (3FXI, 2009) is in every co-folder's training set, global complex ipTM stays &ge;0.92 even while peptide-level pLDDT remains modest (<code>33.5</code> in AF2-Multimer, <code>48.2</code> in Protenix). Global ipTM should not be cited as peptide binding confidence.</p>
+    </div>
+    <div class="note flag">
+      <h3>Docking bias &amp; MD stability caveats</h3>
+      <p>AutoDock Vina is constrained to the LPS pocket box (and must sample 78 rotatable branches), whereas blind rigid-receptor HADDOCK3 cannot open the narrow MD-2 entrance for a 10-mer during rigid-body search. Finally, 100&nbsp;ns MD pose stability (LF10 v2 <code>1.47 nm</code> vs. original run <code>2.94 nm</code>) is not a binding free energy or wet-lab affinity.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Human TLR4 (chain A, 601 aa) + MD-2 (chain C, 140 aa) from PDB 3FXI · drag to rotate, scroll to zoom<br>
+  All 4 engines executed on Oregon State University / ORCA HPC · coordinates and metrics served from <code>docs/benchmark_metrics.json</code>
+</footer>
+</div>
+
+<script>
+const METHOD_META = [
+  {id:"af2",      name:"AF2-Multimer v3",     sub:"ColabFold · 5 models",       color:"--af2",     hex:{l:"#1f6f9e",d:"#5ab3e8"}, isRef:false, on:true},
+  {id:"protenix", name:"Protenix 2.0.0",      sub:"AF3-class · 25 models",      color:"--ptx",     hex:{l:"#7b4397",d:"#c48ade"}, isRef:false, on:true},
+  {id:"haddock",  name:"HADDOCK3 blind",      sub:"ranair · 150 emref",         color:"--haddock", hex:{l:"#c2562c",d:"#ef8354"}, isRef:false, on:true},
+  {id:"vina",     name:"AutoDock Vina 1.2.5", sub:"LPS pocket box · 3 seeds",   color:"--vina",    hex:{l:"#2a7f62",d:"#57c99e"}, isRef:false, on:true},
+  {id:"lps",      name:"3FXI LPS Ra (ref)",   sub:"crystallographic pocket",    color:"--lps",     hex:{l:"#b8860b",d:"#f2c14e"}, isRef:true,  on:true}
+];
+
+const MD2_POCKET_RES = [52,54,61,63,65,76,78,80,87,90,92,94,102,104,117,119,120,121,122,123,124,126,131,133,135,149,151];
+const METHOD_KEYS = ["af2","protenix","haddock","vina"];
+const SHORT_LABEL = {af2:"AF2-Mult", protenix:"Protenix", haddock:"HADDOCK3", vina:"Vina"};
+
+let DATA = null;
+let viewer = null, recModel = null, lpsModel = null;
+let pepModels = {};
+let spinning = false;
+const opts = {anchors:true, surface:false};
+
+function isDark(){
+  const a = document.documentElement.getAttribute("data-theme");
+  if(a==="dark") return true; if(a==="light") return false;
+  return matchMedia("(prefers-color-scheme: dark)").matches;
+}
+const hexOf = m => isDark() ? m.hex.d : m.hex.l;
+const fmt = (v, d=2) => (v==null || Number.isNaN(v)) ? "—" : Number(v).toFixed(d);
+
+function siteBadge(site){
+  if(!site) return "—";
+  let cls = "distal";
+  if(site.includes("LPS pocket")) cls = "pocket";
+  else if(site.includes("interface")) cls = "iface";
+  return `<span class="badge ${cls}">${site}</span>`;
+}
+
+function buildTracks(){
+  const box = document.getElementById("tracks");
+  box.innerHTML = "";
+  const pdata = DATA.peptide.methods;
+  METHOD_META.forEach(m=>{
+    const b = document.createElement("button");
+    b.className = "track"; b.type = "button";
+    b.setAttribute("aria-pressed", String(m.on));
+    b.style.setProperty("--c", `var(${m.color})`);
+    let val = "reference";
+    if(!m.isRef && pdata[m.id]){
+      const r = pdata[m.id];
+      val = (m.id==="haddock" || m.id==="vina")
+        ? `${r.native_score} · ${r.lps_centroid_dist_A} Å`
+        : `${r.lps_centroid_dist_A} Å to LPS`;
+    }
+    b.innerHTML = `<span class="swatch"></span><span class="name">${m.name}</span><span class="val">${val}</span>`;
+    b.addEventListener("click", ()=>{
+      m.on = !m.on;
+      b.setAttribute("aria-pressed", String(m.on));
+      render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderTables(){
+  const p = DATA.peptide;
+  const m = p.methods;
+
+  const tbody = document.getElementById("tbody-meas");
+  tbody.innerHTML = "";
+  METHOD_META.filter(x=>!x.isRef).forEach(meta=>{
+    const r = m[meta.id];
+    const ens = r.ensemble_ca_rmsd_to_top1_median_A ?? r.top10_ca_rmsd_to_top1_median_A ?? r.ensemble_centroid_spread_A;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span>
+        <span>${meta.name}<small>${r.best_model}</small></span></div></td>
+      <td>${siteBadge(r.site_class)}</td>
+      <td class="num">${r.native_score}</td>
+      <td class="num">${r.pep_mean_plddt != null ? fmt(r.pep_mean_plddt, 1) : "—"}</td>
+      <td class="num">${fmt(r.lps_centroid_dist_A, 2)}</td>
+      <td class="num">${Math.round(r.lps_overlap_frac * 100)}%</td>
+      <td class="num">${r.n_md2_pocket_res_contacts} / ${r.n_tlr4_res_contacts}</td>
+      <td class="num">${fmt(ens, 2)}</td>
+      <td class="num">${fmt(r.receptor_ca_rmsd, 2)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const ta = document.getElementById("tbody-anchors");
+  ta.innerHTML = "";
+  METHOD_META.filter(x=>!x.isRef).forEach(meta=>{
+    const a = m[meta.id].anchor_dist_A;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span><span>${meta.name}</span></div></td>
+      <td class="num">${fmt(a.MD2_Phe126, 2)}</td>
+      <td class="num">${fmt(a.MD2_Cys133, 2)}</td>
+      <td class="num">${fmt(a.MD2_Arg90, 2)}</td>
+      <td class="num">${fmt(a.MD2_Lys122, 2)}</td>
+      <td class="num">${fmt(a.TLR4_Arg264, 2)}</td>`;
+    ta.appendChild(tr);
+  });
+
+  const mat = p.pairwise_centroid_dist_A;
+  const mt = document.getElementById("mat-table");
+  let html = "<thead><tr><th>Method</th>" + METHOD_KEYS.map(k=>`<th class="num">${SHORT_LABEL[k]}</th>`).join("") + "</tr></thead><tbody>";
+  METHOD_KEYS.forEach(k1=>{
+    const meta = METHOD_META.find(x=>x.id===k1);
+    html += `<tr><td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span><span>${SHORT_LABEL[k1]}</span></div></td>`;
+    METHOD_KEYS.forEach(k2=>{
+      const d = mat[k1][k2];
+      let cls = "cell";
+      if(k1 === k2) cls += " cell-far";
+      else if(d <= 7.0) cls += " cell-close";
+      else if(d <= 14.0) cls += " cell-mid";
+      else cls += " cell-far";
+      html += `<td class="${cls}">${k1===k2 ? "—" : d.toFixed(2)}</td>`;
+    });
+    html += "</tr>";
+  });
+  html += "</tbody>";
+  mt.innerHTML = html;
+}
+
+async function boot(){
+  try{
+    DATA = await fetch("benchmark_metrics.json").then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
+    buildTracks();
+    renderTables();
+  }catch(e){
+    document.getElementById("loading").textContent = "could not load benchmark_metrics.json";
+    console.error(e); return;
+  }
+
+  if(!window.$3Dmol){
+    document.getElementById("loading").textContent = "3Dmol.js unavailable"; return;
+  }
+  viewer = $3Dmol.createViewer(document.getElementById("viewer"), {backgroundColor: isDark() ? "#101412" : "#eef0ed"});
+  try{
+    const files = ["receptor_3fxi_tlr4_md2.pdb", "lps_3fxi_ref.pdb", ...METHOD_KEYS.map(mk => `pep_lf10_${mk}.pdb`)];
+    const texts = await Promise.all(files.map(f=>fetch(f).then(r=>{ if(!r.ok) throw new Error(f+" "+r.status); return r.text(); })));
+    recModel = viewer.addModel(texts[0], "pdb");
+    lpsModel = viewer.addModel(texts[1], "pdb");
+    METHOD_KEYS.forEach((mk, idx)=>{
+      pepModels[mk] = viewer.addModel(texts[idx + 2], "pdb");
+    });
+    document.getElementById("loading").hidden = true;
+    render("pocket");
+  }catch(e){
+    document.getElementById("loading").textContent = "could not load PDB coordinates";
+    console.error(e);
+  }
+}
+
+function render(focusMode){
+  if(!viewer || !recModel) return;
+  viewer.setStyle({}, {});
+  viewer.removeAllSurfaces();
+  viewer.removeAllLabels();
+
+  const tlr4Col = isDark() ? "#33403c" : "#c7d0ca";
+  const md2Col  = isDark() ? "#4a6159" : "#9db5ab";
+  viewer.setStyle({model:recModel, chain:"A"}, {cartoon:{color:tlr4Col, thickness:.26, opacity:.85}});
+  viewer.setStyle({model:recModel, chain:"C"}, {cartoon:{color:md2Col,  thickness:.30, opacity:.92}});
+
+  if(opts.anchors){
+    const anchorDefs = [
+      {chain:"C", resi:126, label:"MD-2 Phe126"},
+      {chain:"C", resi:133, label:"MD-2 Cys133"},
+      {chain:"C", resi:90,  label:"MD-2 Arg90"},
+      {chain:"C", resi:122, label:"MD-2 Lys122"},
+      {chain:"A", resi:264, label:"TLR4 Arg264"}
+    ];
+    anchorDefs.forEach(a=>{
+      viewer.addStyle({model:recModel, chain:a.chain, resi:a.resi},
+        {stick:{radius:.13, colorscheme:"greenCarbon"}});
+      viewer.addLabel(a.label, {
+        backgroundOpacity:.6,
+        backgroundColor:isDark()?"#0c100e":"#ffffff",
+        fontColor:isDark()?"#e7ebe8":"#1b1f1d",
+        fontSize:10.5, borderThickness:0, inFront:true
+      }, {model:recModel, chain:a.chain, resi:a.resi, atom:"CA"});
+    });
+  }
+
+  if(opts.surface){
+    viewer.addSurface($3Dmol.SurfaceType.VDW,
+      {opacity:.38, color:isDark()?"#2b3d37":"#d3e0da"},
+      {model:recModel, chain:"C", resi:MD2_POCKET_RES});
+  }
+
+  const lpsMeta = METHOD_META.find(x=>x.id==="lps");
+  if(lpsMeta.on){
+    viewer.setStyle({model:lpsModel}, {stick:{radius:.12, color:hexOf(lpsMeta), opacity:.65}});
+  }
+
+  METHOD_META.filter(x=>!x.isRef).forEach(m=>{
+    const mod = pepModels[m.id];
+    if(!mod || !m.on) return;
+    const col = hexOf(m);
+    if(m.id === "vina"){
+      viewer.setStyle({model:mod}, {stick:{radius:.14, color:col}});
+    } else {
+      viewer.setStyle({model:mod}, {cartoon:{color:col, thickness:.45}, stick:{radius:.14, color:col}});
+    }
+  });
+
+  viewer.setBackgroundColor(isDark() ? "#101412" : "#eef0ed");
+  if(focusMode === "pocket"){
+    viewer.zoomTo({model:lpsModel});
+    viewer.zoom(0.65);
+  } else if(focusMode === "full"){
+    viewer.zoomTo({model:recModel});
+    viewer.zoom(0.95);
+  }
+  viewer.render();
+}
+
+document.getElementById("opt-anchors").addEventListener("click", e=>{
+  opts.anchors = !opts.anchors;
+  e.currentTarget.setAttribute("aria-pressed", String(opts.anchors));
+  render();
+});
+document.getElementById("opt-surface").addEventListener("click", e=>{
+  opts.surface = !opts.surface;
+  e.currentTarget.setAttribute("aria-pressed", String(opts.surface));
+  render();
+});
+document.getElementById("opt-focus-pocket").addEventListener("click", ()=>render("pocket"));
+document.getElementById("opt-focus-full").addEventListener("click", ()=>render("full"));
+document.getElementById("opt-spin").addEventListener("click", e=>{
+  spinning = !spinning;
+  e.currentTarget.setAttribute("aria-pressed", String(spinning));
+  if(viewer) viewer.spin(spinning ? "y" : false);
+});
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=>render());
+new MutationObserver(()=>render()).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+boot();
+</script>
+</body>
+</html>

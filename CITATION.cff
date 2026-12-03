@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "TLR4-MD-2 Pose Overlay and Four-Method Peptide Benchmark (LF10)"
+message: "If you use this benchmark or workflow, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Kuhfeld
+    given-names: Russell F.
+    affiliation: Oregon State University
+license: MIT
+keywords:
+  - TLR4
+  - MD-2
+  - bioactive peptides
+  - AlphaFold-Multimer
+  - Protenix
+  - HADDOCK3
+  - AutoDock Vina

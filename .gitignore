@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.tar.gz
+runs/
+model_cache/
+MD_results.md
+inputs/peptides.tsv
+inputs/a3m/
+inputs/conformers/
+inputs/ligand_pdbqt/
+inputs/receptor/*.pdbqt
+inputs/receptor/tlr4_md2_haddock.pdb
