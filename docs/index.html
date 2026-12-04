@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-hei
 header{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:24px}
 .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 h1{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,4.2vw,35px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
-.sub{margin:0;max-width:72ch;color:var(--muted);font-size:15px}
+.sub{margin:0;max-width:74ch;color:var(--muted);font-size:15px}
 h2{font-family:var(--font-display);font-weight:600;font-size:19px;margin:0 0 4px}
 .sec{margin-top:38px}
 .sec>p.lede{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:76ch}
@@ -96,7 +96,7 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-fa
 <header>
   <p class="eyebrow">TLR4–MD-2 benchmark · four-method cross-comparison</p>
   <h1>LF10 across co-folding and docking models on human TLR4–MD-2</h1>
-  <p class="sub">Blind top-1 placements of LF10 (a 10-residue candidate peptide ranked first in 100&nbsp;ns MD binding stability against TLR4) from AlphaFold2-Multimer v3, Protenix 2.0.0, blind HADDOCK3, and pocket-boxed AutoDock Vina, superposed onto the human TLR4–MD-2 heterodimer (PDB&nbsp;3FXI, chains A&nbsp;&amp;&nbsp;C).</p>
+  <p class="sub">Blind top-1 placements of LF10—a milk-derived peptide with experimentally determined micromolar binding affinity to the TLR4–MD-2 complex—from AlphaFold2-Multimer v3, Protenix 2.0.0, blind HADDOCK3, and pocket-boxed AutoDock Vina, superposed onto human TLR4–MD-2 (PDB&nbsp;3FXI, chains A&nbsp;&amp;&nbsp;C).</p>
 </header>
 
 <div class="stage">
@@ -200,8 +200,8 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-fa
       <p>Human TLR4 ectodomain (chain A, res 27–627, 601 aa) + human MD-2 (chain C, res 19–158, 140 aa), zero chain breaks (Park et&nbsp;al., <em>Nature</em> 2009). Crystallographic <em>E.&nbsp;coli</em> LPS Ra (146 heavy atoms in MD-2 chain C) is shown strictly as a spatial reference for the hydrophobic cavity and was stripped from all inputs.</p>
     </div>
     <div class="note">
-      <h3>Prior 100 ns MD context</h3>
-      <p>In an independent 100&nbsp;ns all-atom MD screen of six candidate peptides against 3FXI, LF10 (v2 run) produced the lowest average binding RMSD (<code>1.467 nm</code>, final <code>1.708 nm</code>, avg <code>8.67</code> H-bonds), motivating this cross-method structural comparison.</p>
+      <h3>Experimental &amp; MD context</h3>
+      <p>LF10 is a milk-derived peptide with experimentally determined micromolar binding affinity to the TLR4–MD-2 complex, and also ranked first in pose stability (<code>1.467 nm</code> avg binding RMSD, avg <code>8.67</code> H-bonds, v2 run) across a prior 100&nbsp;ns all-atom MD screen against 3FXI.</p>
     </div>
   </div>
 </section>
@@ -211,39 +211,81 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-fa
   <div class="notes three">
     <div class="note flag">
       <h3>No experimental TLR4–MD-2–peptide crystal exists</h3>
-      <p>Across all 28 human/mouse TLR4 and MD-2 structures in the RCSB PDB, zero contain a linear peptide or endogenous protein DAMP. Convergence of AlphaFold2-Multimer and Protenix inside the MD-2 cavity is <strong>cross-algorithm consensus</strong>, not experimental pose validation.</p>
+      <p>While LF10 has experimentally measured micromolar binding affinity to TLR4–MD-2, zero of the 28 human/mouse TLR4 and MD-2 structures in the RCSB PDB contain a bound linear peptide. Convergence of AlphaFold2-Multimer and Protenix inside MD-2 is <strong>cross-algorithm structural consensus</strong>, not crystallographic pose validation.</p>
     </div>
     <div class="note flag">
       <h3>Global complex ipTM is saturated by TLR4–MD-2</h3>
       <p>Because the 741-residue TLR4–MD-2 heterodimer (3FXI, 2009) is in every co-folder's training set, global complex ipTM stays &ge;0.92 even while peptide-level pLDDT remains modest (<code>33.5</code> in AF2-Multimer, <code>48.2</code> in Protenix). Global ipTM should not be cited as peptide binding confidence.</p>
     </div>
     <div class="note flag">
-      <h3>Docking bias &amp; MD stability caveats</h3>
-      <p>AutoDock Vina is constrained to the LPS pocket box (and must sample 78 rotatable branches), whereas blind rigid-receptor HADDOCK3 cannot open the narrow MD-2 entrance for a 10-mer during rigid-body search. Finally, 100&nbsp;ns MD pose stability (LF10 v2 <code>1.47 nm</code> vs. original run <code>2.94 nm</code>) is not a binding free energy or wet-lab affinity.</p>
+      <h3>Opposite docking biases</h3>
+      <p>AutoDock Vina is constrained to the LPS pocket box (and must sample 78 rotatable branches on a rigid receptor), whereas blind rigid-receptor HADDOCK3 cannot open the narrow MD-2 entrance for a 10-mer during rigid-body search and instead docks LF10 along the outer TLR4–MD-2 rim.</p>
     </div>
   </div>
 </section>
 
 <footer>
   Human TLR4 (chain A, 601 aa) + MD-2 (chain C, 140 aa) from PDB 3FXI · drag to rotate, scroll to zoom<br>
-  All 4 engines executed on Oregon State University / ORCA HPC · coordinates and metrics served from <code>docs/benchmark_metrics.json</code>
+  All 4 engines executed on Oregon State University / ORCA HPC · coordinates served alongside this page
 </footer>
 </div>
 
 <script>
-const METHOD_META = [
-  {id:"af2",      name:"AF2-Multimer v3",     sub:"ColabFold · 5 models",       color:"--af2",     hex:{l:"#1f6f9e",d:"#5ab3e8"}, isRef:false, on:true},
-  {id:"protenix", name:"Protenix 2.0.0",      sub:"AF3-class · 25 models",      color:"--ptx",     hex:{l:"#7b4397",d:"#c48ade"}, isRef:false, on:true},
-  {id:"haddock",  name:"HADDOCK3 blind",      sub:"ranair · 150 emref",         color:"--haddock", hex:{l:"#c2562c",d:"#ef8354"}, isRef:false, on:true},
-  {id:"vina",     name:"AutoDock Vina 1.2.5", sub:"LPS pocket box · 3 seeds",   color:"--vina",    hex:{l:"#2a7f62",d:"#57c99e"}, isRef:false, on:true},
-  {id:"lps",      name:"3FXI LPS Ra (ref)",   sub:"crystallographic pocket",    color:"--lps",     hex:{l:"#b8860b",d:"#f2c14e"}, isRef:true,  on:true}
+const METHODS = [
+  {
+    id:"af2", name:"AF2-Multimer v3", sub:"ColabFold · 5 models",
+    color:"--af2", hex:{l:"#1f6f9e", d:"#5ab3e8"}, isRef:false, on:true,
+    file:"pep_lf10_af2.pdb",
+    bestModel:"rank_001_model_3_seed_000",
+    site:"MD-2 LPS pocket", score:0.922, plddt:33.46,
+    lpsDist:2.12, lpsOvlp:1.0, md2Res:10, tlr4Res:1, ensSpread:4.83, recRmsd:0.41,
+    anchors:{Phe126:2.75, Cys133:6.30, Arg90:3.99, Lys122:2.54, Arg264:3.07}
+  },
+  {
+    id:"protenix", name:"Protenix 2.0.0", sub:"AF3-class · 25 models",
+    color:"--ptx", hex:{l:"#7b4397", d:"#c48ade"}, isRef:false, on:true,
+    file:"pep_lf10_protenix.pdb",
+    bestModel:"seed_2/LF10_sample_0",
+    site:"MD-2 LPS pocket", score:0.9307, plddt:48.16,
+    lpsDist:6.55, lpsOvlp:0.696, md2Res:7, tlr4Res:10, ensSpread:8.03, recRmsd:3.10,
+    anchors:{Phe126:6.09, Cys133:10.37, Arg90:1.84, Lys122:3.23, Arg264:1.77}
+  },
+  {
+    id:"haddock", name:"HADDOCK3 blind", sub:"ranair · 150 emref",
+    color:"--haddock", hex:{l:"#c2562c", d:"#ef8354"}, isRef:false, on:true,
+    file:"pep_lf10_haddock.pdb",
+    bestModel:"emref_19.pdb",
+    site:"TLR4–MD-2 interface", score:-93.07, plddt:null,
+    lpsDist:17.35, lpsOvlp:0.19, md2Res:1, tlr4Res:15, ensSpread:22.10, recRmsd:0.83,
+    anchors:{Phe126:15.72, Cys133:13.67, Arg90:9.09, Lys122:10.34, Arg264:2.49}
+  },
+  {
+    id:"vina", name:"AutoDock Vina 1.2.5", sub:"LPS pocket box · 3 seeds",
+    color:"--vina", hex:{l:"#2a7f62", d:"#57c99e"}, isRef:false, on:true,
+    file:"pep_lf10_vina.pdb",
+    bestModel:"seed2_mode1",
+    site:"MD-2 LPS pocket", score:-8.245, plddt:null,
+    lpsDist:6.86, lpsOvlp:1.0, md2Res:20, tlr4Res:0, ensSpread:1.37, recRmsd:0.00,
+    anchors:{Phe126:3.44, Cys133:4.13, Arg90:3.79, Lys122:4.71, Arg264:8.07}
+  },
+  {
+    id:"lps", name:"3FXI LPS Ra (ref)", sub:"crystallographic pocket",
+    color:"--lps", hex:{l:"#b8860b", d:"#f2c14e"}, isRef:true, on:true,
+    file:"lps_3fxi_ref.pdb"
+  }
 ];
+
+const PAIRWISE_CENTROID = {
+  af2:      {af2:0.00,  protenix:5.49,  haddock:17.75, vina:8.67},
+  protenix: {af2:5.49,  protenix:0.00,  haddock:13.65, vina:12.25},
+  haddock:  {af2:17.75, protenix:13.65, haddock:0.00,  vina:19.01},
+  vina:     {af2:8.67,  protenix:12.25, haddock:19.01, vina:0.00}
+};
 
 const MD2_POCKET_RES = [52,54,61,63,65,76,78,80,87,90,92,94,102,104,117,119,120,121,122,123,124,126,131,133,135,149,151];
 const METHOD_KEYS = ["af2","protenix","haddock","vina"];
 const SHORT_LABEL = {af2:"AF2-Mult", protenix:"Protenix", haddock:"HADDOCK3", vina:"Vina"};
 
-let DATA = null;
 let viewer = null, recModel = null, lpsModel = null;
 let pepModels = {};
 let spinning = false;
@@ -258,28 +300,26 @@ const hexOf = m => isDark() ? m.hex.d : m.hex.l;
 const fmt = (v, d=2) => (v==null || Number.isNaN(v)) ? "—" : Number(v).toFixed(d);
 
 function siteBadge(site){
-  if(!site) return "—";
   let cls = "distal";
   if(site.includes("LPS pocket")) cls = "pocket";
   else if(site.includes("interface")) cls = "iface";
   return `<span class="badge ${cls}">${site}</span>`;
 }
 
-function buildTracks(){
+/* ---- Build UI tables & track buttons synchronously (zero external JSON dependency) ---- */
+function buildUI(){
   const box = document.getElementById("tracks");
   box.innerHTML = "";
-  const pdata = DATA.peptide.methods;
-  METHOD_META.forEach(m=>{
+  METHODS.forEach(m=>{
     const b = document.createElement("button");
     b.className = "track"; b.type = "button";
     b.setAttribute("aria-pressed", String(m.on));
     b.style.setProperty("--c", `var(${m.color})`);
     let val = "reference";
-    if(!m.isRef && pdata[m.id]){
-      const r = pdata[m.id];
+    if(!m.isRef){
       val = (m.id==="haddock" || m.id==="vina")
-        ? `${r.native_score} · ${r.lps_centroid_dist_A} Å`
-        : `${r.lps_centroid_dist_A} Å to LPS`;
+        ? `${m.score} · ${m.lpsDist.toFixed(2)} Å`
+        : `${m.lpsDist.toFixed(2)} Å to LPS`;
     }
     b.innerHTML = `<span class="swatch"></span><span class="name">${m.name}</span><span class="val">${val}</span>`;
     b.addEventListener("click", ()=>{
@@ -289,55 +329,45 @@ function buildTracks(){
     });
     box.appendChild(b);
   });
-}
-
-function renderTables(){
-  const p = DATA.peptide;
-  const m = p.methods;
 
   const tbody = document.getElementById("tbody-meas");
   tbody.innerHTML = "";
-  METHOD_META.filter(x=>!x.isRef).forEach(meta=>{
-    const r = m[meta.id];
-    const ens = r.ensemble_ca_rmsd_to_top1_median_A ?? r.top10_ca_rmsd_to_top1_median_A ?? r.ensemble_centroid_spread_A;
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span>
-        <span>${meta.name}<small>${r.best_model}</small></span></div></td>
-      <td>${siteBadge(r.site_class)}</td>
-      <td class="num">${r.native_score}</td>
-      <td class="num">${r.pep_mean_plddt != null ? fmt(r.pep_mean_plddt, 1) : "—"}</td>
-      <td class="num">${fmt(r.lps_centroid_dist_A, 2)}</td>
-      <td class="num">${Math.round(r.lps_overlap_frac * 100)}%</td>
-      <td class="num">${r.n_md2_pocket_res_contacts} / ${r.n_tlr4_res_contacts}</td>
-      <td class="num">${fmt(ens, 2)}</td>
-      <td class="num">${fmt(r.receptor_ca_rmsd, 2)}</td>`;
-    tbody.appendChild(tr);
-  });
-
   const ta = document.getElementById("tbody-anchors");
   ta.innerHTML = "";
-  METHOD_META.filter(x=>!x.isRef).forEach(meta=>{
-    const a = m[meta.id].anchor_dist_A;
+  METHODS.filter(x=>!x.isRef).forEach(m=>{
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span><span>${meta.name}</span></div></td>
-      <td class="num">${fmt(a.MD2_Phe126, 2)}</td>
-      <td class="num">${fmt(a.MD2_Cys133, 2)}</td>
-      <td class="num">${fmt(a.MD2_Arg90, 2)}</td>
-      <td class="num">${fmt(a.MD2_Lys122, 2)}</td>
-      <td class="num">${fmt(a.TLR4_Arg264, 2)}</td>`;
-    ta.appendChild(tr);
+      <td><div class="meth"><span class="dot" style="--c:var(${m.color})"></span>
+        <span>${m.name}<small>${m.bestModel}</small></span></div></td>
+      <td>${siteBadge(m.site)}</td>
+      <td class="num">${m.score}</td>
+      <td class="num">${m.plddt != null ? fmt(m.plddt, 1) : "—"}</td>
+      <td class="num">${fmt(m.lpsDist, 2)}</td>
+      <td class="num">${Math.round(m.lpsOvlp * 100)}%</td>
+      <td class="num">${m.md2Res} / ${m.tlr4Res}</td>
+      <td class="num">${fmt(m.ensSpread, 2)}</td>
+      <td class="num">${fmt(m.recRmsd, 2)}</td>`;
+    tbody.appendChild(tr);
+
+    const a = m.anchors;
+    const atr = document.createElement("tr");
+    atr.innerHTML = `
+      <td><div class="meth"><span class="dot" style="--c:var(${m.color})"></span><span>${m.name}</span></div></td>
+      <td class="num">${fmt(a.Phe126, 2)}</td>
+      <td class="num">${fmt(a.Cys133, 2)}</td>
+      <td class="num">${fmt(a.Arg90, 2)}</td>
+      <td class="num">${fmt(a.Lys122, 2)}</td>
+      <td class="num">${fmt(a.Arg264, 2)}</td>`;
+    ta.appendChild(atr);
   });
 
-  const mat = p.pairwise_centroid_dist_A;
   const mt = document.getElementById("mat-table");
   let html = "<thead><tr><th>Method</th>" + METHOD_KEYS.map(k=>`<th class="num">${SHORT_LABEL[k]}</th>`).join("") + "</tr></thead><tbody>";
   METHOD_KEYS.forEach(k1=>{
-    const meta = METHOD_META.find(x=>x.id===k1);
+    const meta = METHODS.find(x=>x.id===k1);
     html += `<tr><td><div class="meth"><span class="dot" style="--c:var(${meta.color})"></span><span>${SHORT_LABEL[k1]}</span></div></td>`;
     METHOD_KEYS.forEach(k2=>{
-      const d = mat[k1][k2];
+      const d = PAIRWISE_CENTROID[k1][k2];
       let cls = "cell";
       if(k1 === k2) cls += " cell-far";
       else if(d <= 7.0) cls += " cell-close";
@@ -352,31 +382,26 @@ function renderTables(){
 }
 
 async function boot(){
-  try{
-    DATA = await fetch("benchmark_metrics.json").then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
-    buildTracks();
-    renderTables();
-  }catch(e){
-    document.getElementById("loading").textContent = "could not load benchmark_metrics.json";
-    console.error(e); return;
-  }
-
+  buildUI();
   if(!window.$3Dmol){
     document.getElementById("loading").textContent = "3Dmol.js unavailable"; return;
   }
   viewer = $3Dmol.createViewer(document.getElementById("viewer"), {backgroundColor: isDark() ? "#101412" : "#eef0ed"});
   try{
-    const files = ["receptor_3fxi_tlr4_md2.pdb", "lps_3fxi_ref.pdb", ...METHOD_KEYS.map(mk => `pep_lf10_${mk}.pdb`)];
-    const texts = await Promise.all(files.map(f=>fetch(f).then(r=>{ if(!r.ok) throw new Error(f+" "+r.status); return r.text(); })));
+    const files = ["receptor_3fxi_tlr4_md2.pdb", "lps_3fxi_ref.pdb", ...METHODS.filter(x=>!x.isRef).map(m => m.file)];
+    const texts = await Promise.all(files.map(f=>fetch(f, {cache:"no-cache"}).then(r=>{
+      if(!r.ok) throw new Error(f + " HTTP " + r.status);
+      return r.text();
+    })));
     recModel = viewer.addModel(texts[0], "pdb");
     lpsModel = viewer.addModel(texts[1], "pdb");
-    METHOD_KEYS.forEach((mk, idx)=>{
-      pepModels[mk] = viewer.addModel(texts[idx + 2], "pdb");
+    METHODS.filter(x=>!x.isRef).forEach((m, idx)=>{
+      pepModels[m.id] = viewer.addModel(texts[idx + 2], "pdb");
     });
     document.getElementById("loading").hidden = true;
     render("pocket");
   }catch(e){
-    document.getElementById("loading").textContent = "could not load PDB coordinates";
+    document.getElementById("loading").textContent = "could not load PDB coordinates (" + e.message + ")";
     console.error(e);
   }
 }
@@ -418,12 +443,12 @@ function render(focusMode){
       {model:recModel, chain:"C", resi:MD2_POCKET_RES});
   }
 
-  const lpsMeta = METHOD_META.find(x=>x.id==="lps");
+  const lpsMeta = METHODS.find(x=>x.id==="lps");
   if(lpsMeta.on){
     viewer.setStyle({model:lpsModel}, {stick:{radius:.12, color:hexOf(lpsMeta), opacity:.65}});
   }
 
-  METHOD_META.filter(x=>!x.isRef).forEach(m=>{
+  METHODS.filter(x=>!x.isRef).forEach(m=>{
     const mod = pepModels[m.id];
     if(!mod || !m.on) return;
     const col = hexOf(m);

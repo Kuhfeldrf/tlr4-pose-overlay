@@ -1,8 +1,8 @@
 # TLR4–MD-2 Pose Overlay & Four-Method Benchmark (`LF10`)
 
-Cross-method structural benchmark comparing four co-folding and physics-based molecular docking engines on the human **TLR4–MD-2** innate immune receptor complex (`PDB 3FXI`, Chain A TLR4 27–627 + Chain C MD-2 19–158) using **LF10**, a 10-residue candidate peptide that ranked first in binding pose stability (`1.467 nm` avg binding RMSD, v2 run) across an independent 100 ns all-atom MD screen against `3FXI`.
+Cross-method structural benchmark comparing four co-folding and physics-based molecular docking engines on the human **TLR4–MD-2** innate immune receptor complex (`PDB 3FXI`, Chain A TLR4 27–627 + Chain C MD-2 19–158) using **LF10**, a milk-derived peptide with experimentally determined micromolar binding affinity to the TLR4–MD-2 complex (and ranked first in pose stability, `1.467 nm` avg binding RMSD, across a 100 ns all-atom MD screen against `3FXI`).
 
-An interactive **3Dmol.js pose overlay** is ready for GitHub Pages in [`docs/index.html`](docs/index.html) (enable GitHub Pages from `main` → `/docs`).
+**[kuhfeldrf.github.io/tlr4-pose-overlay](https://kuhfeldrf.github.io/tlr4-pose-overlay/)** — interactive **3Dmol.js pose overlay** deployed from [`docs/index.html`](docs/index.html) via GitHub Pages.
 
 **Each predicted pose is the model its own engine ranked first, chosen blindly before any cross-method structural comparison.**
 
@@ -23,9 +23,9 @@ An interactive **3Dmol.js pose overlay** is ready for GitHub Pages in [`docs/ind
 
 ## Three Things This Benchmark Does Not Show
 
-1. **No experimental TLR4–MD-2–peptide crystal exists.** Across all 28 human and mouse TLR4/MD-2 entries in the RCSB PDB ([`DESIGN_NOTES.md`](DESIGN_NOTES.md)), zero contain a linear peptide or endogenous protein DAMP. Agreement between AlphaFold2-Multimer and Protenix is **cross-algorithm consensus**, not experimental RMSD accuracy.
+1. **No experimental TLR4–MD-2–peptide crystal exists.** While LF10 has experimentally measured micromolar binding affinity to TLR4–MD-2, zero of the 28 human and mouse TLR4/MD-2 entries in the RCSB PDB ([`DESIGN_NOTES.md`](DESIGN_NOTES.md)) contain a bound linear peptide. Agreement between AlphaFold2-Multimer and Protenix is **cross-algorithm structural consensus**, not crystallographic RMSD accuracy.
 2. **Global complex ipTM is saturated by TLR4–MD-2.** Because the 741-aa TLR4–MD-2 heterodimer (`PDB 3FXI`, 2009) is in every co-folder's training set, global `ipTM` remains ≥ 0.92 even while peptide-level pLDDT is modest (`33.5` in AF2-Multimer, `48.2` in Protenix). Global ipTM should not be cited as peptide binding confidence.
-3. **Docking bias & MD stability caveats.** AutoDock Vina is constrained to the LPS pocket box (and samples 78 rotatable branches), whereas blind rigid-receptor HADDOCK3 cannot open the narrow MD-2 entrance enough for a 10-mer peptide during `rigidbody`. Finally, 100 ns MD binding RMSD stability (LF10 v2 `1.47 nm` vs. original run `2.94 nm`) is not a binding free energy or wet-lab activity measurement.
+3. **Opposite docking biases.** AutoDock Vina is constrained to the LPS pocket box (and samples 78 rotatable branches on a rigid receptor), whereas blind rigid-receptor HADDOCK3 cannot open the narrow MD-2 entrance enough for a 10-mer peptide during `rigidbody` and instead docks LF10 along the outer TLR4–MD-2 rim.
 
 ---
 
